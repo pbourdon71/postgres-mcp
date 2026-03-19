@@ -109,7 +109,7 @@ export async function getTableStatsTool(
         SELECT 
           schemaname as schema_name,
           relname as table_name,
-          (COALESCE(n_tup_ins, 0) + COALESCE(n_tup_upd, 0) + COALESCE(n_tup_del, 0))::bigint as row_count,
+          COALESCE(n_live_tup, 0)::bigint as row_count,
           pg_relation_size(schemaname||'.'||relname) as table_size_bytes,
           pg_size_pretty(pg_relation_size(schemaname||'.'||relname)) as table_size_pretty,
           pg_indexes_size(schemaname||'.'||relname) as index_size_bytes,
@@ -129,7 +129,7 @@ export async function getTableStatsTool(
         SELECT 
           schemaname as schema_name,
           relname as table_name,
-          (COALESCE(n_tup_ins, 0) + COALESCE(n_tup_upd, 0) + COALESCE(n_tup_del, 0))::bigint as row_count,
+          COALESCE(n_live_tup, 0)::bigint as row_count,
           pg_relation_size(schemaname||'.'||relname) as table_size_bytes,
           pg_size_pretty(pg_relation_size(schemaname||'.'||relname)) as table_size_pretty,
           pg_indexes_size(schemaname||'.'||relname) as index_size_bytes,

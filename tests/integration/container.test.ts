@@ -292,7 +292,7 @@ describe("Testcontainer Integration Tests", () => {
         (s) => s.table_name === "users"
       );
       expect(userStats).toBeDefined();
-      expect(userStats!.row_count).toBeGreaterThanOrEqual(0);
+      expect(userStats!.row_count).toBe(3);
       expect(userStats!.table_size_bytes).toBeGreaterThan(0);
 
       // Test 12: Get table stats for specific table
@@ -304,6 +304,7 @@ describe("Testcontainer Integration Tests", () => {
       expect(userStatsResult.stats).toBeDefined();
       expect(userStatsResult.stats!.length).toBe(1);
       expect(userStatsResult.stats![0].table_name).toBe("users");
+      expect(userStatsResult.stats![0].row_count).toBe(3);
 
       // Test 13: List views
       const viewsResult = await listViewsTool({ schema: "testschema" });
